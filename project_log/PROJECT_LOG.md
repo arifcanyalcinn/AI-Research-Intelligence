@@ -1836,3 +1836,24 @@ Not in Stage 8: the live run and the Phase 4 gate evidence (Stage 9); the TECHNI
   `arip.db`.
 
 The Stage 8 closure follows after review.
+
+### Verification (user's machine, 2026-12-01)
+
+* HEAD 5e2dfd4 on main, equal to origin/main; `git status --short` empty.
+* Venv `C:\Users\ASUS\venvs\arip-llm`: `python -m pytest -q --no-cov` → 995 passed, 1 skipped
+  (86.28 s); `python -m ruff check .` → All checks passed!; `python -m ruff format --check .` → 98
+  files already formatted; `python -m arip check-config` → valid, LLM model
+  Qwen/Qwen2.5-3B-Instruct, Generation False.
+* Venv `.venv`: `python -m pytest -q --no-cov` → 995 passed, 1 skipped (69.65 s);
+  `python -m arip check-config` → valid, same values.
+* The one skip in both venvs is `test_transformers_backend_loads_generates_and_releases_vram`, the
+  only test in `tests/integration/test_llm_gpu.py`. The module is marked `gpu`
+  (`pytestmark = pytest.mark.gpu`), and `tests/conftest.py` skips every `gpu` test unless
+  `--run-gpu` is given ("GPU test: pass --run-gpu to run it").
+* No GPU run was part of this verification; the live run is Stage 9.
+
+### Closure (ruled 2026-11-23, applied 2026-12-01)
+
+TD-023 moved to Removed Debt (Batch 11, Stage 8, 5e2dfd4); TD-027 added (no re-queue tool for
+FAILED items; candidate for Phase 5/7); TD-024 unchanged. CURRENT_STATE and ROADMAP brought up to
+date. No code, test, config or SDS change.

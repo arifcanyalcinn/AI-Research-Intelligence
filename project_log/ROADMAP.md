@@ -15,4 +15,4 @@
 - ✅ Batch 8 - Ranking (Scorer and RankStage)
 - ✅ Batch 9 - Embeddings and semantic deduplication
 - ✅ Batch 10 - Ranking calibration (reduced scope)
-- ⬜ Batch 11 - Local LLM generation (SDS Phase 4)
+- ⬜ Batch 11 - Local LLM generation (SDS Phase 4) - IN PROGRESS: Stages 1–8 done; Stage 9 (live run, Phase 4 gate) next

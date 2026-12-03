@@ -1,7 +1,10 @@
 # Current Project State
 
 Current Phase:
-SDS Phases 0–3 complete (Phase 1 closed by §8.4). Next: Phase 4, Batch 11.
+SDS Phases 0–3 complete (Phase 1 closed by §8.4). SDS Phase 4 in progress: Batch 11
+Stages 1–8 complete (code-complete; generation disabled by default,
+generation.enabled: false). Next: Stage 9, the live GPU run on a copy of the database
+and the Phase 4 gate evidence.
 
 Completed Batches
 
@@ -15,6 +18,7 @@ Completed Batches
 [x] Batch 8
 [x] Batch 9
 [x] Batch 10 (ranking calibration, reduced scope)
+[IN PROGRESS] Batch 11 (local LLM generation, SDS Phase 4; Stages 1–8 done)
 
 Implemented Sources
 
@@ -27,8 +31,8 @@ Implemented Sources
 
 Current Test Count
 
-765 Passed
-683 Passed, 3 Skipped without the [embedding] extra
+995 Passed, 1 Skipped in both venvs (2026-12-01)
+913 Passed, 4 Skipped without the [embedding] and [llm] extras (Batch 11 Stage 8)
 
 Gate (Decision 004 + D-007): python -m pytest, ruff check ., ruff format --check ., python -m arip check-config
 
@@ -89,16 +93,17 @@ Target Hardware
   Qwen2.5-3B-Instruct 4-bit (~2 GB). Quality reduction is acceptable."
   Whether this needs a §7.1 amendment is a Batch 11 question, not settled here.
 
-- config/settings.yaml names Qwen/Qwen2.5-7B-Instruct — §7.1's 12 GB
-  recommendation. In 4-bit it lands around 5.5-6 GB, which does not leave
-  working room on this card. Must be changed before Phase 4 runs.
+- config/settings.yaml names Qwen/Qwen2.5-3B-Instruct (D-008): bitsandbytes
+  4-bit NF4, about 2.1 GB VRAM as measured in Batch 11 Stage 1.
   model_name is a config field (§5.15); no SDS amendment is required for it.
 
 - AD-06 (embedding CPU-only, LLM GPU-only, never simultaneously) is
   load-bearing at this budget, not merely good practice.
 
 - Laptop thermal note: the live pool holds 179 ENRICHED items (the fresh
-  Batch 10 database). The Batch 11 direction caps one generation pass at
-  pipeline.max_items_per_run (50), final after Stage 2. Generation runs at
+  Batch 10 database). One generation pass is capped at
+  pipeline.max_items_per_run (50), enforced at generation selection since
+  Batch 11 Stage 8 (§9.2.1); on the Stage 2 snapshot 135 of the 179 ENRICHED
+  items are eligible, 3 passes at cap 50 (TD-024). Generation runs at
   an 80 W cap. Sustained throttling is plausible and §7.2's
   throughput estimate was not written for a power-limited mobile GPU.
