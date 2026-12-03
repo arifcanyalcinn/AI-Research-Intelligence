@@ -1857,3 +1857,92 @@ The Stage 8 closure follows after review.
 TD-023 moved to Removed Debt (Batch 11, Stage 8, 5e2dfd4); TD-027 added (no re-queue tool for
 FAILED items; candidate for Phase 5/7); TD-024 unchanged. CURRENT_STATE and ROADMAP brought up to
 date. No code, test, config or SDS change.
+
+## Stage 9 – Live generation run and Phase 4 gate evidence (2026-12-03)
+
+### Rulings recorded first
+
+* Stage 8 triage: external static review (tag batch10) verified on main by the implementer,
+  2026-12-01. Ruled 2026-12-03 (Q12 below): six new TECHNICAL_DEBT rows and two additions, texts
+  approved verbatim, written in this delivery:
+  * TD-028 – source parsers do not handle JSON null ("None" strings; a whole source dropped).
+  * TD-029 – vectors of items that become FAILED after indexing stay in the ANN index; later
+    similar items are marked DUPLICATE of them (linked to TD-027).
+  * TD-030 – `arip/db/migrations/env.py` falls back silently to `sqlite:///data/arip.db`;
+    `sys.path` uses `parents[4]`.
+  * TD-031 – the ANN index records no model identity.
+  * TD-032 – arXiv Atom line breaks defeat multi-word topic keywords (a fix changes scores).
+  * TD-033 – repository updates of a missing row log and return; unreachable today.
+  * TD-015 and TD-007 – one sentence each appended to the Issue column.
+
+### Rulings (2026-12-03, on the Stage 9 PRE-CODE)
+
+PRE-CODE: `arip-batch11-stage9-precode.txt` (SHA-256 8b9c57b6…09da), outside the repository.
+
+* Q1 (a): fresh read-only snapshot of data\arip.db with `tools/measure_ranking_pool.py snapshot`,
+   plus data\ann_index.usearch copied in the same quiet window. The user confirms this one
+   read-only read of arip.db for Stage 9.
+* Q2 (a): main pass M generation-only (all sources disabled by environment), cap 50.
+* Q3 (a): smoke pass S complete pipeline, cap 3.
+* Q4 (a): forced copy F always run, generation-only, cap 2, max_new_tokens 64, labelled forced.
+* Q5 (a): seed null as configured.
+* Q6: thresholds as proposed (A4 16 MiB / 256 MiB; A6 50% FAILED after 10 items or 30% parse
+   failures; A7 90 degC for 60 s; P8 3.5 GB free).
+* Q7 (a)+(b): llm_unloaded plus nvidia-smi around exit, limitation stated; plus the GPU integration
+   test with --run-gpu in arip-llm. No code change.
+* Q8 (a): full suite re-run in .venv with torch.cuda.is_available() printed.
+* Q9 (a): monitor script delivered.
+* Q10 (b): blind rating of 12 threads (4 arxiv / 4 huggingface_papers / 4 github_trending, fewer if a
+   source has fewer) by the user and, separately, by an external model; rubric R1–R4 as in the
+   PRE-CODE section 8; compared.
+* Q11 (b): evaluation record plus the full export of M under project_log/evaluations/ (at closure).
+* Q12: Part 0 texts approved verbatim (TD-028..TD-033; TD-015 and TD-007 additions).
+* Q13 (a): Batch 11 closes at the Stage 9 closure if all seven gate lines are evidenced, forced ones
+   labelled.
+* Q14 (a): run directories %USERPROFILE%\arip-stage9\{base,S,M,F}, kept as the evidence archive.
+
+Two additional conditions (ruled):
+* C1. S is the AD-06 evidence run only if its log shows embedder_loaded, then embedder_unloaded, then
+    llm_loading, in that order, in the same run. The evidence script checks this order and prints
+    True/False. If False (for example no new RANKED items, or no network), G3 is not evidenced and
+    the reviewer decides the next step; M does not start automatically.
+* C2. The TD-028 check runs again after S: the evidence script lists any item that entered generation
+    in S whose title or abstract, stripped, is the literal "None". Expected 0.
+
+### Delivered
+
+* `project_log/TECHNICAL_DEBT.MD` – TD-028..TD-033 after TD-027; the TD-015 and TD-007
+  additions appended to the existing Issue text, which stays verbatim.
+* Scripts outside the repository (stored in `C:\Users\ASUS\arip-checks`, run with
+  `python -I` in `C:\Users\ASUS\venvs\arip-llm`), SHA-256 of the files as delivered:
+  * `stage9_preflight.py` 55cbba74f3b01ca9b22583ef94507ce334e2cfb859e6983a090903bccfb57ffd
+  * `stage9_evidence.py` 1755f4d0c60ca5576ad3416f016f5cf3870b30da8c71507af429787e14ce2aa8
+  * `stage9_export.py` f1352c673050ccda0214e897ad5457c497609463d6838f367e56e5e03ca2ad3e
+  * `stage9_monitor.py` 2806715312e469305f6de5267d1b0ec28471cac5dc8660250be38cbe468b7e4d
+  * `stage9_check.py` 3301ec4e1ae8ad8c66141c36c5cc52178e79f08daa5834e3e73d7e0ab34995a2
+* Every script refuses `data\arip.db` and anything under the repository's `data\` and `logs\`,
+  opens databases with `mode=ro` and `PRAGMA query_only = ON`, hashes its input before and after,
+  writes only outside the repository (the run directory or a given path) and prints the SHA-256
+  of every file it writes.
+* A6 in `stage9_monitor.py`: both conditions (FAILED over 50% of processed items, parse failures
+  over 30% of attempts) are evaluated once at least 10 items have been processed.
+
+No code, test or config change. No run against the user's data.
+
+### Verification (before delivery)
+
+* `stage9_check.py` on synthetic data (Linux, Python 3.11, SQLAlchemy 2.0.31, usearch 2.26.2,
+  the repository at 857f096 imported read-only): 87/87 checks PASS (`stage9_check-output.txt`,
+  d945e22470cbbfe3a83fc66eaf1be74918d7d8c979a2740708d2042ab035615c). Covered: the refusals of every script (live database,
+  paths under `data\` and `logs\`, outputs inside the repository, missing, empty or table-less
+  databases), read-only access, each gate line G1–G6 and C1, C2 true on a good case and false on a
+  broken one, the evidence verdicts per mode, P1 (including the nested environment merge: arxiv
+  `max_results` and `categories` survive `ARIP_SOURCES__ARXIV__ENABLED=false`), P3 `--after`, P4–P7,
+  the export, the blind sheet and the comparison, and the A6 monitor.
+* Not testable here and left to the user's machine: P2 (Windows process and scheduled-task
+  queries), P8 (nvidia-smi), P9 (HF cache), P11 (torch, CUDA, versions). `stage9_preflight.py` run
+  end to end on the synthetic setup gave the expected True lines for P1, P3–P7 and P10, and False
+  for P8, P9 and P11 (no GPU in that environment).
+* Attribution scan of every delivered file: nothing found.
+
+Runs, results and the Stage 9 closure follow.
