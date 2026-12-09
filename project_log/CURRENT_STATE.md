@@ -1,10 +1,12 @@
 # Current Project State
 
 Current Phase:
-SDS Phases 0–3 complete (Phase 1 closed by §8.4). SDS Phase 4 in progress: Batch 11
-Stages 1–8 complete (code-complete; generation disabled by default,
-generation.enabled: false). Next: Stage 9, the live GPU run on a copy of the database
-and the Phase 4 gate evidence.
+SDS Phases 0–4 complete (Phase 1 closed by §8.4). Phase 4: Batch 11 closed at the
+Stage 9 closure; all seven gate lines evidenced on database copies (2026-12-03,
+project_log/evaluations/2026-12-03-generation-b11.txt). Generation stays disabled by
+default (generation.enabled: false). Ratings of the Stage 9 threads pending (evaluation
+addendum). Next: Batch 12, generation quality calibration (TD-034, TD-035), before SDS
+Phase 5 (review).
 
 Completed Batches
 
@@ -18,7 +20,7 @@ Completed Batches
 [x] Batch 8
 [x] Batch 9
 [x] Batch 10 (ranking calibration, reduced scope)
-[IN PROGRESS] Batch 11 (local LLM generation, SDS Phase 4; Stages 1–8 done)
+[x] Batch 11 (local LLM generation, SDS Phase 4; gate passed, closed at Stage 9)
 
 Implemented Sources
 
@@ -31,7 +33,7 @@ Implemented Sources
 
 Current Test Count
 
-995 Passed, 1 Skipped in both venvs (2026-12-01)
+995 Passed, 1 Skipped in both venvs (2026-12-01; .venv again 2026-12-03)
 913 Passed, 4 Skipped without the [embedding] and [llm] extras (Batch 11 Stage 8)
 
 Gate (Decision 004 + D-007): python -m pytest, ruff check ., ruff format --check ., python -m arip check-config

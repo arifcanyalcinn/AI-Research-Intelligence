@@ -1946,3 +1946,73 @@ No code, test or config change. No run against the user's data.
 * Attribution scan of every delivered file: nothing found.
 
 Runs, results and the Stage 9 closure follow.
+
+### Results (2026-12-03)
+
+The evaluation record is `project_log/evaluations/2026-12-03-generation-b11.txt` (gate table,
+metrics, the five open questions of the PRE-CODE, the brevity and marker measurements); the M
+export is kept byte for byte beside it as `2026-12-03-generation-b11-M-export.md` (SHA-256
+3e721f88…c06d).
+
+* All seven Phase 4 gate lines evidenced: G1, G2, G3 and G7 natural; G5 and G6 natural in M
+  and forced in F; G4 forced in F only (none at max_new_tokens 1024).
+* M (generation-only, cap 50): 43 GENERATED, 7 FAILED; first-attempt pass 32 of 50; 78
+  attempts; parse failures 10 of 78; tok/s median 37.3; pass 373 s; max 75.29 degC.
+* Threads are short: 209 of 215 HOOK..TAKEAWAY segments are one sentence; 542 characters per
+  thread on average; 4 of 43 state a number from the source text; 43 of 43 SOURCE segments
+  are the link alone. Recorded as TD-034.
+* The first tag was not `[HOOK]` in 27 of the 35 failed attempts, including every attempt of
+  all 7 FAILED items. Recorded as TD-035.
+* No Citation error (A12 not revisited); no repetition flag; TD-028 "None" check 0 in S, M, F.
+
+### Verification (user's machine, 2026-12-03)
+
+Output seen by the reviewer unless marked.
+
+* F1: snapshot of data\arip.db with `tools/measure_ranking_pool.py snapshot` = 7a7d6541…5103
+  (the Stage 2 state); data\ann_index.usearch copied in the same window; copies base, S, M, F
+  equal to base.
+* F2: live hashes identical before the snapshot and after every step, including a final
+  `--run-dir base --after` after all runs ("LIVE DATA UNCHANGED: True"): data/arip.db
+  b57d9e93…f673, data/ann_index.usearch c7cefd9c…5c0a, logs/arip.log 56d1aa8d…7b5d. The per-run
+  `--after` was seen for S and M; F's was not pasted (the final base check covers it).
+* F3: S pre-flight FAIL on P7 only (40 index-only ids, 0 missing; index 179, reconcile set 139);
+  the reviewer's read-only query on copy S: all 40 are the pre-§5.7.1 vectors of ENRICHED
+  huggingface_models (24) and huggingface_spaces (16) items. All other lines True.
+* F4: S log `ann_index_reconciled checked=139 restored=0 removed_excluded_source=40`.
+* F5: evidence S, M, F: PASS each.
+* F6: arip-llm, HF_HUB_OFFLINE=1: `python -m pytest -q --no-cov --run-gpu
+  tests/integration/test_llm_gpu.py` → 1 passed in 11.53 s.
+* F7: .venv: `torch.cuda.is_available()` → False; `python -m pytest -q --no-cov` → 995 passed,
+  1 skipped (85.86 s).
+* F8: `git status --short` empty after the runs. No arip process left (user reported).
+
+### Rulings (2026-12-04, 2026-12-09)
+
+* A1 exception (2026-12-03): S may run although P7 failed; for S only and for P7 only.
+* R1 (2026-12-04): Q10 extended. Raters are the user, two others (one technical, one
+  non-technical), the advisor and the external model; same sample, blind, independent.
+* R2: Batch 11 closes now (Q13 (a): all seven gate lines evidenced). Ratings go into a
+  separate evaluation addendum commit when they arrive; Q11 is satisfied for the export now.
+* R3: the output-brevity finding and the first-marker finding are recorded as new debt
+  (TD-034, TD-035).
+* R4: Batch 12 is generation quality calibration, before SDS Phase 5 (review), measured on the
+  same M selection from copy base, so before and after are comparable.
+* R5: fix the P7 false alarm in `stage9_preflight.py` (outside the repository) and the missing
+  full stop in the TD-015 and TD-007 additions.
+
+### Closure
+
+Batch 11 closed; the SDS Phase 4 gate passed. Ratings pending, as an evaluation addendum.
+
+* `project_log/TECHNICAL_DEBT.MD`: TD-034 and TD-035 added; full stop before "Also (Stage 8
+  triage)" in TD-015 and TD-007; TD-020 (Removed Debt) records the Stage 9 confirmation.
+* Outside the repository: `stage9_preflight.py` P7 now counts the index-only vectors of
+  excluded-source items that the §5.7 query returns as "expected removal by reconciliation
+  (§5.7.1)" and fails only on other index-only ids or any database-only id (SHA-256
+  fdbb5563f5dacffce41b60060bcb76711c9a261dcb1c72e9a4fbaa8b09218382); `stage9_check.py` with
+  four new P7 checks, 91/91 PASS (7fcda50210ae599ac70de9df38d2e16eadfcdc2252c927c65860b2392f28a51c);
+  `stage9_measure.py` for the two measurements
+  (7dc7e7896f0984599e8b93bcfc55ecba1341c45d4a920ac4db6593b8f824f3a6).
+* No code, test, config or SDS change. DECISIONS unchanged: R4 is a plan, recorded here, in
+  CURRENT_STATE and in ROADMAP.

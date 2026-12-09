@@ -1,0 +1,313 @@
+ARIP Batch 11, Stage 9: live generation run and SDS Phase 4 gate evidence (runs 2026-12-03)
+Recorded 2026-12-09 from the evidence files of S, M and F, the exports of S and M and the
+failed-attempt dump of copy M. Measured; nothing is decided here.
+Ratings: pending; recorded in an addendum.
+
+Stage 9 commit 4cd1eb0f73dd46b6517799b6e2c8adc36b781bec ("Batch 11 Stage 9: rulings, debt
+records and run plan (TD-028..TD-033)", parent 857f096). Scripts outside the repository as
+listed in PROJECT_LOG Stage 9 "Delivered": stage9_preflight.py 55cbba74…7ffd,
+stage9_evidence.py 1755f4d0…2aa8, stage9_export.py f1352c67…ad3e, stage9_monitor.py
+28067153…7e4d, stage9_check.py 3301ec4e…95a2.
+
+Files read for this record (SHA-256 of the files as attached):
+  S-evidence.txt         5aa1bf08e1dc2737c1667f2ff8887099a72935e00924a623320cbcd010d8cb4b
+  M-evidence.txt         32eea20cf25aaed663ddd57ada1bd078de8879eb825ca9bd8e04c5f94fd7284f
+  F-evidence.txt         85a573fc5f72e9f49475be0e654acbcdcd35f377435fdfbebae20bc3aec6e075
+  S-export.md            a454f8c05cae85dfe2bc1244bce0521f1e968ab44c977f9a43440ad9394b362b
+  M-export.md            3e721f88acc96760cb92a68ffead4327b8abab77df36463aaf02cbbed80cc06d
+  M-failed-attempts.txt  dabbfd01b7cc41e365f0a173a42cbfcce31904aa6187d6d885b89ca84b410fe7
+                         (read-only dump of copy M by the reviewer: item, source, attempt,
+                         validation_errors and raw_output of every failed attempt)
+Sections 6 and 7 come from stage9_measure.py (outside the repository, SHA-256
+7dc7e7896f0984599e8b93bcfc55ecba1341c45d4a920ac4db6593b8f824f3a6). It reads only the M export
+and the dump, and both were unchanged by it.
+The M export is kept byte for byte as 2026-12-03-generation-b11-M-export.md (SHA-256
+3e721f88acc96760cb92a68ffead4327b8abab77df36463aaf02cbbed80cc06d; LF line endings, as
+stage9_export.py wrote it).
+
+1. Runs and hashes (user's machine, 2026-12-03)
+     Snapshot: tools/measure_ranking_pool.py snapshot of data\arip.db = 7a7d6541…5103, the
+     Stage 2 state; data\ann_index.usearch copied in the same window. The copies base, S, M
+     and F equal base. (F1)
+     Live files, identical before the snapshot and after every step, including a final
+     `--run-dir base --after` after all runs ("LIVE DATA UNCHANGED: True"): (F2)
+       data/arip.db            b57d9e938d716fe1e49991e1ee12cd3b6af142d97eb5e9fd664ce0e5ed18f673
+       data/ann_index.usearch  c7cefd9c53357d5b571cacd02ac8dc48834e6dbf5684806cdb544cc6d90a5c0a
+       logs/arip.log           56d1aa8d118df668905e83bd5aca82b1ea5dd6d8643cdf3be24445f3e83a7b5d
+     The per-run `--after` was seen for S and M; F's was not pasted (the final base check
+     covers it).
+
+     Runs (each on its own copy; pipeline run 2 of the copy; times UTC):
+       S  complete pipeline, sources on, cap 3           COMPLETED 16:59:20 – 17:00:13
+       M  generation-only, cap 50                        COMPLETED 17:12:37 – 17:18:50
+       F  generation-only, cap 2, max_new_tokens 64      COMPLETED 17:34:40 – 17:35:02
+          (forced)
+     Copies after the runs:
+       S  c3c0a99b0f9545f40b4047c150dbd3a32e808ebfbd427f912019d64ad0630a01
+       M  95c9ab4d8bbbb9f3b8ad498bf25cec2483973ffc463acac0f667b400c430d7f6
+       F  31c18d5f3cc0b7135c82c519e73caee4ab7741e814480ec0383431987ddfc88a
+     Each evidence script left its copy unchanged ("Copy unchanged by this script: True").
+
+     GPU integration test, arip-llm, HF_HUB_OFFLINE=1: `python -m pytest -q --no-cov
+     --run-gpu tests/integration/test_llm_gpu.py` → 1 passed in 11.53 s. (F6)
+     .venv: torch.cuda.is_available() → False; `python -m pytest -q --no-cov` → 995 passed,
+     1 skipped (85.86 s). (F7)
+     `git status --short` empty after the runs; no arip process left (user reported). (F8)
+     Rating sample (Q10): `stage9_export.py sheet --seed 20261203` on M; sheets
+     dba0f9b02ebbd46a75a121e5d206a42d95be3dfcdab5e6bad7e173fd69605ff3 (user and external
+     identical), key 9fa912ce5729d62853310b4e0046fca0fa509aacfb054d2ab4f1ab3d6cdaba1f,
+     templates 49ab2c4f…5f0. For human raters the sheet was converted to one plain-text file
+     with Turkish instructions and an answer section (ARIP_puanlama.txt,
+     9f6e950c8b67c3f3a0351982aebe86a25464447e8d35eaa2eea34f3b9e8e059c); thread texts
+     unchanged. Bias note: before rating, the user saw one reviewer example comment that
+     referred to Row 02. (F9)
+
+2. Phase 4 gate (SDS Phase 4 Quality Gate, seven lines)
+     G1  Structured 6-segment content for real items. M, natural: 43 GENERATED items, all
+         with the six canonical segments. S: 3 of 3.
+     G2  VRAM released after the generation pass. S, M and F, natural. In process,
+         llm_unloaded allocated delta 8.1 MiB in each run (tolerance 16). Device (nvidia-smi)
+         baseline / peak / after exit: S 435 / 2878 / 443, M 396 / 2858 / 400, F 400 / 2854 /
+         407 MiB (tolerance 256). GPU integration test passed (F6). Limitation: nvidia-smi
+         sees the release only at process exit.
+     G3  Embedding model not in VRAM during the generation pass. S, natural. C1 order
+         embedder_loaded, embedder_unloaded, llm_loading at log lines 608, 1236, 1240;
+         embedder device cpu; llm_loading allocated 0.0 MiB; device before the LLM 442 MiB
+         against a baseline of 435. M and F load no embedder.
+     G4  stop_reason max_tokens gives a validation warning. F, forced: 6 attempts stopped at
+         max_tokens, 6 Truncation warnings logged, 6 rows store it. Natural in M: 0 (at 1024).
+     G5  Retry on failed validation gives an attempt=2 row. M, natural: 18 items with a
+         failed attempt 1 and an attempt-2 row. F, forced: #161, #183.
+     G6  Items with max retries exhausted marked FAILED. M, natural: 7 items FAILED after 3
+         attempts, 3 rows, none active. F, forced: #161, #183.
+     G7  StubLLM tests pass without a GPU. .venv, natural: torch.cuda.is_available() False;
+         995 passed, 1 skipped (F7).
+     Evidence verdicts: smoke PASS (required RUN, G1, G2, G3, C1, C2); main PASS (RUN, G1,
+     G2); forced PASS (RUN, G2, G4, G5, G6). C2 (TD-028): no item that entered generation had
+     a literal "None" title or abstract (S 3 items, M 50, F 2).
+     All seven lines are evidenced: G4 forced only; G5 and G6 both natural and forced.
+
+3. The A1 exception (S pre-flight)
+     PREFLIGHT (smoke): FAIL on P7 only, "index and database agree (§5.7 set)": 40 extra,
+     0 missing; index 179 vectors, width 384, reconcile set 139. The reviewer's read-only
+     query on copy S: the 20 listed index-only ids are all huggingface_models, ENRICHED;
+     ENRICHED huggingface_models 24 + huggingface_spaces 16 = 40, the pre-§5.7.1 vectors of
+     the Batch 10 index. All other lines True. Ruling (user, 2026-12-03): A1 exception for S
+     only and for P7 only.
+     S's log then shows ann_index_reconciled checked=139 restored=0
+     removed_excluded_source=40: the §5.7.1 / TD-020 removal, on data derived from the live
+     pool. P7 had counted vectors that reconciliation removes by design; corrected outside the
+     repository at this closure.
+
+4. Metrics
+   4.1 M (generation_stage_completed: enriched 179, ineligible 44, selected 50, beyond_cap
+       85, generated 43, failed 7, not_processed 0)
+                           items  GENERATED  FAILED  attempts  per item  failed  unverified
+                                                                         attempts  numbers
+       arxiv                  15         13       2        20      1.33        7         2
+       github_trending        12          9       3        24      2.00       15         0
+       huggingface_papers     23         21       2        34      1.48       13         0
+       all                    50         43       7        78      1.56       35         2
+       First-attempt pass 32 of 50 (64%); final 43 of 50 (86%). Attempts per item: 1 for 32,
+       2 for 8, 3 for 10. Of the 18 items whose attempt 1 failed, 11 passed later (8 at
+       attempt 2, 3 at attempt 3) and 7 ended FAILED.
+       Unverified-number warnings: 2 (one in an active row, #14 "20%"; one in a failed
+       attempt of #24).
+       tok/s per attempt: n 78, mean 30.4, median 37.3, min 17.4, max 38.4.
+       Generation pass 373 s, about 4.8 s per attempt.
+       Thermal: max 75.29 degC; 0 s at >= 90 degC (A7 limit 60 s); max power 63.73 W.
+       A6 after the fact: FAILED 7 of 50 processed; parse failures 13% of attempts (limits
+       50% and 30%).
+   4.2 S (enriched 319 after the live collection, ineligible 60, selected 3, beyond_cap 256):
+       #410, #161 and #408, all huggingface_papers, GENERATED at attempt 1, no warning.
+       tok/s median 36.6 (n 3); generation pass 19 s; max 60.88 degC, 59.65 W.
+   4.3 F (forced): #161 and #183, 6 attempts, all stopped at max_tokens; errors Completeness
+       6, Min length 1; both FAILED after 3 attempts (missing IMPACT, TAKEAWAY, SOURCE;
+       missing TAKEAWAY, SOURCE). tok/s median 36.9; pass 21 s; max 56.7 degC, 56.69 W.
+   4.4 SM clock: the evidence script read no clocks.sm value in any of the three runs
+       ("clocks.sm none"). The nvidia-smi files are not attached, so the cause is not
+       established here. Temperature and power were read.
+
+5. The five open questions of the PRE-CODE (section 1)
+   1. Repetition (repetition_penalty 1.1, D-011). 0 of 43 active threads flagged (a sentence
+      of 20 or more characters repeated verbatim, a repeated word 4-gram share above 10%, or
+      two segments sharing their first 60 characters). With one sentence per part
+      (section 6) there is little room for repetition; the human read is part of the pending
+      rating.
+   2. GitHub items with thin descriptions. M's 12 github_trending descriptions: median 115
+      characters (mean 119.4, min 50, max 196). GENERATED 9 of 12 (75%), against arxiv 13 of
+      15 (87%) and huggingface_papers 21 of 23 (91%); 2.00 attempts per item, against 1.33 and
+      1.48; 15 of the 35 failed attempts. No unverified-number warning. A GitHub thread is
+      longer than its description (thread mean 494 characters, description mean 131); for
+      papers the thread is shorter than the text (arxiv 507 from 1446, huggingface_papers 584
+      from 1533). Part of every GitHub thread is therefore not in the item text; whether it
+      is supported is the rating's question (R1). Example: #58 restates both numbers of its
+      description but relates them wrongly ("1439 sets (each set has 2878 images)"; the
+      description gives 1439 groups and 2878 images in total).
+   3. A12 citation boundary (PROJECT_LOG Stage 7). No Citation error in any of the 78
+      attempts (A12 tally empty). All 43 active SOURCE segments are the link alone
+      (section 6), so the case of a character right after the link did not arise. Nothing in
+      this run calls for revisiting A12.
+   4. Real parse-failure rate (D-016). 10 of 78 attempts (13%): no markers 4, a repeated
+      marker 6 (TAKEAWAY 5, IMPACT 1). parse_preamble_dropped 24 (tolerated, not a failure).
+   5. Failure patterns (D-014). Stored errors per failed attempt: Completeness 25, Parse 10;
+      no Citation, Min length, Max length or Prohibited phrase error (the prohibited list is
+      empty). FAILED items and reasons:
+        #24   arxiv               Parse
+        #34   arxiv               Completeness: HOOK
+        #51   github_trending     Completeness: HOOK, PROBLEM, SOLUTION, TAKEAWAY
+        #55   github_trending     Completeness: HOOK
+        #66   github_trending     Completeness: HOOK, SOURCE
+        #173  huggingface_papers  Completeness: HOOK
+        #187  huggingface_papers  Parse
+      The dominant pattern is the first marker (section 7): in all three attempts of every
+      FAILED item, the first tag was not [HOOK].
+
+6. Measurement (i): brevity, over the 43 GENERATED threads of M
+   Rules: characters = length of the segment text as exported (the parser's stripped text).
+   Sentences = pieces after splitting at ". ! ?" followed by whitespace or the end; URLs and
+   decimals do not split; a segment without final punctuation is one sentence. Numbers =
+   digit tokens outside URLs; a digit inside a word or after "-" does not count (e.g.
+   "GPT-6"). A number is "present in the source text" when the same token occurs in the
+   title or in the abstract or description shown in the export. Number words ("twelve") are
+   not counted.
+
+   Characters per segment
+     role        mean  median  min  max
+     HOOK        85.4    88     44  139
+     PROBLEM     95.1    91     59  161
+     SOLUTION   111.3   113     52  162
+     IMPACT     116.6   110     61  227
+     TAKEAWAY    93.4    93     50  137
+     SOURCE      39.7    40     34   60
+     thread     541.6   540    358  771   (six segments together)
+
+   Sentences per segment
+     role        mean  median  min  max
+     HOOK         1.0     1      1    2
+     PROBLEM      1.0     1      1    1
+     SOLUTION     1.0     1      1    1
+     IMPACT       1.1     1      1    2
+     TAKEAWAY     1.0     1      1    1
+     SOURCE       1.0     1      1    1
+
+   209 of the 215 HOOK..TAKEAWAY segments are one sentence; no segment exceeds 280
+   characters; the longest thread uses 771 of the 3000 characters the validator allows. The
+   template asks for "one to three sentences and at most 280 characters" per part; the model
+   writes the minimum. The shortest segment of any role has 34 characters (a SOURCE that is
+   the link), so the 30-character minimum (SDS §5.11) failed no attempt in M.
+
+   Numbers: 4 of 43 threads (9%) state at least one number present in the source text, while
+   the source text of 32 of the 43 holds at least one. The four: #183 "8" (8B), #175 "323",
+   #58 "1439" and "2878" (related wrongly, 5.2), #73 "2026" (a year in the description). Two
+   further threads state a number that is not in the title or text: #14 "20%" (Unverified
+   number warning stored) and #54 "7,000" (the description has 7,298; not flagged, because
+   the validator's pattern covers percentages and "Nx" claims only).
+
+   SOURCE: 43 of 43 SOURCE segments are the link alone, although the template asks for "One
+   sentence saying where to read more, ending with this exact link". The validator requires
+   only that the link appears in SOURCE (§5.11) and that the segment has 30 characters,
+   which every link meets.
+
+   Accepted threads with an extra tag: 5 of the 43 carry a line starting with a bracketed tag
+   inside IMPACT, kept as text by the parser (D-016): #18, #54, #181 [TAUGHT ME], #164
+   [TAUGHT], #73 [TAPEAWAY]. Each is followed by a TAKEAWAY-like sentence before the real
+   [TAKEAWAY].
+
+7. Measurement (ii): marker failures, over the 35 failed attempts of M-failed-attempts.txt
+   Tags are read as the parser reads markers (line start, up to two * or _, optional ":").
+   "only HOOK" means HOOK was the one missing role and nothing was repeated.
+     item  source              att  error         first tag    other marker defects
+     #15   arxiv                1   Parse         [HOOK]       TAKEAWAY repeated; the second
+                                                               holds "[SOURCE]" and the link
+     #24   arxiv                1   Completeness  [GUESS]      [PROB] [SOLU] [TAKEO]
+     #24   arxiv                2   Completeness  [GUESS]      [PROB] [SOLN] [TAKEN]
+     #24   arxiv                3   Parse         a sentence   six bracketed sentences
+     #34   arxiv                1   Completeness  [GROK]       only HOOK
+     #34   arxiv                2   Completeness  [GUESS]      only HOOK
+     #34   arxiv                3   Completeness  [GUESS]      only HOOK
+     #51   github_trending      1   Completeness  [GUESS]      only HOOK
+     #51   github_trending      2   Completeness  [GUESS]      [PROB] [SOL] [IMP] [TAKE]
+     #51   github_trending      3   Completeness  [GUESS]      [PROB] [SOLN] [IMP] then
+                                                               [IMPACT], [TAKE]
+     #55   github_trending      1   Completeness  [TOPIC]      [TAKENOW], then [TAKEAWAY]
+                                                               with the link for SOURCE
+     #55   github_trending      2   Completeness  [TOPIC]      only HOOK
+     #55   github_trending      3   Completeness  [TITLE]      only HOOK
+     #58   github_trending      1   Completeness  [HOOK]       [TAPEAWAY], then [TAKEAWAY]
+                                                               with the link for SOURCE
+     #59   github_trending      1   Parse         [HOOK]       TAKEAWAY repeated; the second
+                                                               holds "[SOURCE]" and the link
+     #61   github_trending      1   Parse         [HOOK]       TAKEAWAY repeated; the second
+                                                               holds the link
+     #66   github_trending      1   Completeness  [MHOOK]      [ISOURCE]
+     #66   github_trending      2   Completeness  [MHOOK]      only HOOK
+     #66   github_trending      3   Completeness  [MHOOK]      [ISOURCE]
+     #67   github_trending      1   Parse         [ZHOOK]      [PLO Problem] [SL Solves]
+                                                               [I Impacts] [T TAKE]
+                                                               [S SOURCE]
+     #67   github_trending      2   Completeness  [ZHOOK]      [PProblem] [SSolution]
+                                                               [IImpact] [TTakeaway]
+     #73   github_trending      1   Parse         [HOOK]       IMPACT repeated after TAKEAWAY
+     #161  huggingface_papers   1   Completeness  [VIBEVIDEO]  only HOOK
+     #166  huggingface_papers   1   Parse         [HOOK]       TAKEAWAY repeated; the second
+                                                               holds the link
+     #166  huggingface_papers   2   Parse         [HOOK]       TAKEAWAY repeated; the second
+                                                               holds "[SOURCE]" and the link
+     #173  huggingface_papers   1   Completeness  [MATCH]      only HOOK
+     #173  huggingface_papers   2   Completeness  [MATCHED]    only HOOK
+     #173  huggingface_papers   3   Completeness  [MATCHING]   only HOOK
+     #176  huggingface_papers   1   Completeness  [MATCHES]    only HOOK
+     #181  huggingface_papers   1   Completeness  [HOOK]       [TAPEAWAY], then [TAKEAWAY]
+                                                               without the link; no SOURCE
+     #187  huggingface_papers   1   Completeness  [NODELX]     only HOOK
+     #187  huggingface_papers   2   Parse         a heading    six bracketed headings
+     #187  huggingface_papers   3   Parse         a sentence   six bracketed sentences, no link
+     #191  huggingface_papers   1   Completeness  [LABEL]      only HOOK
+     #191  huggingface_papers   2   Completeness  [LHOOK]      [T SOURCE]
+   ("a sentence" / "a heading": the whole part stands in brackets, so there is no marker at
+   all; #24 att 3 ends with "[Read more at <link>]".)
+
+   Totals
+     First tag not [HOOK]: 27 of 35 failed attempts (77%); 27 of all 78 attempts (35%).
+       another word                   18  [GUESS] 7, [TOPIC] 2, and one each of [GROK],
+                                          [TITLE], [LABEL], [VIBEVIDEO], [NODELX], [MATCH],
+                                          [MATCHED], [MATCHING], [MATCHES]
+       HOOK with an added letter       6  [MHOOK] 3, [ZHOOK] 2, [LHOOK] 1
+       a bracketed sentence or         3  #24 att 3, #187 att 2 and 3
+       heading, no marker at all
+     HOOK the only defect: 14 of 35.
+     Items: 11 items had at least one attempt with a wrong first tag. 7 of them FAILED, with a
+     wrong first tag in every attempt; they are all 7 FAILED items of M. 4 passed later (#161
+     and #176 at attempt 2, #67 and #191 at attempt 3). The wrong tag tends to persist across
+     an item's attempts: [GUESS] in attempts 2 and 3 of #34 and in all three of #51, [MHOOK]
+     in all three of #66, [MATCH], [MATCHED], [MATCHING] for #173.
+     Missing roles over the 35 attempts: HOOK 27, SOURCE 15, PROBLEM 9, SOLUTION 9,
+     TAKEAWAY 9, IMPACT 6.
+     SOURCE missing in 15: a TAKEAWAY-like tag in its place 8 (a repeated [TAKEAWAY] 5,
+     [TAPEAWAY] then [TAKEAWAY] 2, [TAKENOW] then [TAKEAWAY] 1); renamed 4 ([ISOURCE] 2,
+     [S SOURCE] 1, [T SOURCE] 1); no marker at all 3.
+     Abbreviated middle markers ([PROB], [SOL], [SOLN], [SOLU], [IMP], [TAKE], [TAKEO],
+     [TAKEN]) in 4 attempts (#24 att 1 and 2, #51 att 2 and 3); prefixed or doubled forms in 2
+     (#67).
+     Kinds: canonical markers missing or renamed 25 (Completeness), a repeated marker 6
+     (Parse), no canonical marker 4 (Parse); this equals the stored first errors
+     (Completeness 25, Parse 10).
+     Consistent with the 24 parse_preamble_dropped events of M: 23 failed attempts start with
+     a wrong tag followed by canonical markers, so their first line is text before the first
+     marker and is dropped (D-016); the 24th event belongs to an attempt not in the dump.
+
+8. Ratings
+     Pending; recorded in an addendum. Raters (ruling R1, 2026-12-04): the user, two others
+     (one technical, one non-technical), the advisor and the external model; same sample
+     (F9), blind, independent; rubric R1–R4 (PRE-CODE section 8).
+
+9. Caveats
+     - One run per shape, 50 items in M. The rates (64% first-attempt pass, 86% final, 13%
+       parse failures) describe this selection of the Stage 2 snapshot, not a population.
+     - Sampling is stochastic (seed null, temperature 0.7): a repeat on a copy of base gives
+       other texts and other failures. The stored seeds allow single attempts to be re-run.
+     - Sections 6 and 7 are text measurements; correctness against the source is the
+       rating's question (R1).
+     - The numbers rule counts digit tokens only; it does not tell a number stated correctly
+       from one related wrongly (#58).
