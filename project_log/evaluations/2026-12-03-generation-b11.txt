@@ -21,9 +21,10 @@ Files read for this record (SHA-256 of the files as attached):
 Sections 6 and 7 come from stage9_measure.py (outside the repository, SHA-256
 7dc7e7896f0984599e8b93bcfc55ecba1341c45d4a920ac4db6593b8f824f3a6). It reads only the M export
 and the dump, and both were unchanged by it.
-The M export is kept byte for byte as 2026-12-03-generation-b11-M-export.md (SHA-256
-3e721f88acc96760cb92a68ffead4327b8abab77df36463aaf02cbbed80cc06d; LF line endings, as
-stage9_export.py wrote it).
+The M export is kept as 2026-12-03-generation-b11-M-export.md with its content unchanged
+(SHA-256 3e721f88acc96760cb92a68ffead4327b8abab77df36463aaf02cbbed80cc06d with LF line endings,
+as stage9_export.py wrote it); the committed file has CRLF line endings (raw SHA-256
+ad8f4acaede8affb39a0e8056de1d7fcf909496279d82f3a21ab9bf44ae7e271; corrected in Batch 12, Q17).
 
 1. Runs and hashes (user's machine, 2026-12-03)
      Snapshot: tools/measure_ranking_pool.py snapshot of data\arip.db = 7a7d6541…5103, the

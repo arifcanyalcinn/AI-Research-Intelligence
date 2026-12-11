@@ -2016,3 +2016,84 @@ Batch 11 closed; the SDS Phase 4 gate passed. Ratings pending, as an evaluation 
   (7dc7e7896f0984599e8b93bcfc55ecba1341c45d4a920ac4db6593b8f824f3a6).
 * No code, test, config or SDS change. DECISIONS unchanged: R4 is a plan, recorded here, in
   CURRENT_STATE and in ROADMAP.
+
+# Batch 12 – Generation quality calibration
+
+Basis: the Batch 11 closure commit 41bd760 and the Batch 12 PRE-CODE (arip-batch12-precode.txt,
+SHA-256 ae7bcd85…ec1f). Purpose: TD-034 (brevity) and TD-035 (first-marker failures), ruled
+2026-12-09 (R4).
+
+### Rulings (2026-12-10)
+
+* Q1 (a) F-A: six parts, each sized to one post.
+* Q2 (b): fuller targets only when the description has at least 400 characters.
+* Q3 (a): arms C, P, T, TP × 3 seeds. Q4 (a): penalty 1.0 in P and TP. Q5 (a): seeds 1000,
+  2000, 3000.
+* Q6 (a): experiment trees outside the repository.
+* Q7 (a): parser rule FT decided after round 1 from the offline replay.
+* Q8 (a): no validator change.
+* Q9 (a): an invented, clearly fictional worked example, only if round 2 is needed.
+* Q10 (a): temperature 0.4 only if D1 is missed after round 1.
+* Q11 (a): 7B out of Batch 12.
+* Q12: decision rule of section 6 approved as written.
+* Q13 (a): AFTER rows shuffled with a new recorded seed.
+* Q14: the Turkish version was made on the rater's side with Gemini, instructions unknown; for
+  AFTER the same rater is asked to translate the same way; that rater's R2 and R4 are reported
+  separately.
+* Q15 (a): determinism check. Q16 (a): one D-entry D-018 at the end of the batch plus the
+  evaluation record. Q17 (a): correct the LF sentence. Q18 (a): three sessions, one seed each,
+  arms rotated as in section 4.6.
+* Also ruled: after the human BEFORE ratings are in, the reviewer adds a non-blind faithfulness
+  audit (claim by claim against the source text) of the 12 BEFORE threads, and later of the 12
+  AFTER threads; it is recorded separately from the rater panel and is not part of the decision
+  rule.
+* The user is not a member of the blind rater panel: before rating, the user had seen one reviewer
+  comment on Row 02 and the external model's ratings and comments. The user's view is recorded
+  separately as the product owner's open assessment. The BEFORE panel: rater A (rated a rater-side
+  Gemini translation), a second rater, the advisor, and the external model; the external model's
+  BEFORE ratings were received on 2026-12-10.
+* AFTER human sheet: answer lines under each row (layout only; content and criteria unchanged).
+
+### Plan
+
+* Arms, each a generation-only run on a fresh copy of base, cap 50, the same 50 items as Stage 9
+  run M: C (shipped template, repetition_penalty 1.1), P (shipped, 1.0), T (variant template,
+  1.1), TP (variant, 1.0); temperature 0.7, top_p 0.95, max_new_tokens 1024, max_retries 2.
+* The variant template stays out of the repository: it is used only in an experiment tree (the
+  committed code from `git archive`, with only config/prompts/thread_en.j2 replaced) until a run
+  result and a ruling decide. Its wording awaits verbatim approval before any run (SHA-256
+  add2c5c5…dc3d, LF).
+* Three sessions, one seed each: 1 = C P T TP (1000), 2 = P T TP C (2000), 3 = T TP C P (3000).
+  Session 1 adds the determinism check (C, seed 1000, cap 5, twice).
+* Decision rule (PRE-CODE section 6), pooled over 3 seeds × 50 items against C: first tag not
+  [HOOK] at most half of C's, with the ordering rule and a paired bootstrap (D1); numbers carried
+  at least 50% (D2); papers' parts with median at least 150 characters, at least 70% in 120–280
+  (D3); SOURCE a sentence ending with the link in at least 90% (D4); guards G1–G6 (GENERATED
+  rate, unsupported numbers, parse failures, repetition, the 280 limit, speed, duration, A7).
+  Fewest changes wins (P, T, TP). The AFTER rating then decides shipping: mean R1 may fall by at
+  most 0.25 and the mean of R2–R4 must rise.
+* Round 2 (worked example, temperature 0.4) only if no arm qualifies.
+
+### Delivered
+
+* Outside the repository (C:\Users\ASUS\arip-checks), SHA-256:
+  * `b12_tree.py` 6502d735b8b28b65eb998310800eab2877795407860d7961b808fc7b95c5a4ed
+  * `stage9_preflight.py` with mode `calib`
+    d62ca6051960c8651acad2ff0e4cce9287cb7aa3899f5062ff650c9c3724aee3
+  * `b12_measure.py` 82195db9d06223c02338fc2dee45bbfb06f565bc2d3914151fe17050da3b11f5
+  * `replay_parser.py` 7fd548e20f116089c8b59f2e4e412acaecd03005df811cccf792979def021476 (as cited
+    in the PRE-CODE)
+  * `stage9_export.py` with `after-sheet`, the human AFTER sheet and `read-human`
+    afae72cade6af4a46d180d5d1f14b0a87408243a1feb1f774f4f7a528aa419d8
+  * `b12_session.ps1`, every exit path ending its children
+    f1afce8701cd50f1eade03b3d8cb8c62d6d550d6e3ff832ab5a3fc33cdcf4823
+  * `b12_check.py` 21b9adc5cd03dd6e69493f759ef55c12fd7c698a3c8b7d4ae0034e358829cd1e
+  * `b12_thread_en_T.j2` (the variant template, for approval)
+    add2c5c576a652622e3ec409b4f5f9af3b46fb8701b255774efe11f8356ddc3d
+* Verification before delivery: `b12_check.py` 114/114 PASS; its 9 `b12_session.ps1 -DryRun`
+  checks and 2 `-SelfTest` checks not run there (no Windows or PowerShell in that environment).
+  21 of 21 deliberate code mutations of the new scripts caught, and 15 of 15 for the cleanup and
+  the human sheet. `stage9_check.py` (unchanged) 91/91 PASS with the extended pre-flight and
+  export.
+* Repository: this section; the Q17 correction in the Stage 9 evaluation record; CURRENT_STATE and
+  ROADMAP (Batch 12 in progress). No code, test, config or SDS change.

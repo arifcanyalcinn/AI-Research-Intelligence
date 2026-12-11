@@ -5,8 +5,8 @@ SDS Phases 0–4 complete (Phase 1 closed by §8.4). Phase 4: Batch 11 closed at
 Stage 9 closure; all seven gate lines evidenced on database copies (2026-12-03,
 project_log/evaluations/2026-12-03-generation-b11.txt). Generation stays disabled by
 default (generation.enabled: false). Ratings of the Stage 9 threads pending (evaluation
-addendum). Next: Batch 12, generation quality calibration (TD-034, TD-035), before SDS
-Phase 5 (review).
+addendum). In progress: Batch 12, generation quality calibration (TD-034, TD-035), before
+SDS Phase 5 (review); rulings and run plan 2026-12-10, no run yet.
 
 Completed Batches
 
@@ -21,6 +21,7 @@ Completed Batches
 [x] Batch 9
 [x] Batch 10 (ranking calibration, reduced scope)
 [x] Batch 11 (local LLM generation, SDS Phase 4; gate passed, closed at Stage 9)
+[IN PROGRESS] Batch 12 (generation quality calibration, before SDS Phase 5)
 
 Implemented Sources
 

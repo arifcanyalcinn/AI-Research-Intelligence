@@ -16,4 +16,4 @@
 - ✅ Batch 9 - Embeddings and semantic deduplication
 - ✅ Batch 10 - Ranking calibration (reduced scope)
 - ✅ Batch 11 - Local LLM generation (SDS Phase 4)
-- ⬜ Batch 12 - Generation quality calibration (before SDS Phase 5)
+- ⬜ Batch 12 - Generation quality calibration (before SDS Phase 5) - IN PROGRESS: rulings and run plan (2026-12-10); runs next
