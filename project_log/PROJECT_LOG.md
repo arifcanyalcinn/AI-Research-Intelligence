@@ -2146,3 +2146,13 @@ SHA-256 ae7bcd85…ec1f). Purpose: TD-034 (brevity) and TD-035 (first-marker fai
 * Q21: number ranges (e.g. "82.8–84.6%") are read at both ends (a measurement correction).
 * `b12_measure.py` is corrected for Q19–Q21 before `decide`, and session 1 is measured again
   from its stored runs (no new generation). Sessions 2 and 3 run unchanged.
+
+### Delivered (measurement correction)
+
+* Outside the repository (C:\Users\ASUS\arip-checks), SHA-256, measure version 2 (Q19–Q21):
+  * `b12_measure.py` 66ee8a0bc8491644138b34e15f9ef71c2985b55687cb365ca95cc0690493c2ad
+  * `b12_check.py` 8cc7446b45f7faf612ed09cf21aff89378f13eb6c14465532ffc1eb92bed10d7
+* Verification before delivery: `b12_check.py` 136/136 PASS; its 9 `-DryRun`, 2 `-SelfTest` and
+  1 `b12_hot_test.ps1` checks not run there (no Windows). 31 of 31 deliberate breakages of the
+  new rules caught; the earlier 21 and 15 still caught. `stage9_check.py` 91/91 PASS.
+* Session 1 is to be measured again by the user from its stored runs (no new generation).
