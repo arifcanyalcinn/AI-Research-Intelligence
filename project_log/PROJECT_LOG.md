@@ -2097,3 +2097,52 @@ SHA-256 ae7bcd85…ec1f). Purpose: TD-034 (brevity) and TD-035 (first-marker fai
   export.
 * Repository: this section; the Q17 correction in the Stage 9 evaluation record; CURRENT_STATE and
   ROADMAP (Batch 12 in progress). No code, test, config or SDS change.
+
+### Session 1 (2026-12-11)
+
+* First start 20:05:14 stopped 6 s into C-1000 RUN: under `Set-StrictMode -Version 2.0`,
+  `Get-HotSeconds` in `b12_session.ps1` read `.Count` of a one-line CSV (nvidia-smi had written
+  only its header). The cleanup ended the child and the sampler and wrote `interrupted:` as
+  designed. The run directory is kept as `runs\C-1000.aborted1`; live data unchanged. The
+  self-test had not exercised this path (it passes no CSV).
+* Fix by the reviewer, three lines (the three pipeline results in `Get-HotSeconds` wrapped in
+  `@()`): `b12_session.ps1` SHA-256
+  df5ea7906540cbcb8d1aab1d7da248dec919fe80d43e8b36fb99dc4a95fcc88e; the previous version kept as
+  `b12_session.v1.ps1`; test script `b12_hot_test.ps1`
+  8f4eb01107ec865e3bd21f87146e0550ec56ea7c2efaa539c6dd8920568d82e0. The 9 static cleanup checks
+  of `b12_check.py` pass on the fixed file.
+* Second start 20:18:56, completed 20:54 (session-1-20261211-201856.log), seed 1000:
+
+  | Run | GENERATED/FAILED | First-attempt pass | First tag not [HOOK] | Numbers carried | Median part | tok/s median | Max °C |
+  |---|---|---|---|---|---|---|---|
+  | C | 46/4 | 36/50 | 23% | 11% | 94 | 37.5 | 74.8 |
+  | P | 48/2 | 43/50 | 3% | 39% | 93.5 | 25.6 | 72.7 |
+  | T | 48/2 | 35/50 | 0% | 60% | 105 | 37.6 | 74.2 |
+  | TP | 49/1 | 37/50 | 0% | 64% | 105 | 37.5 | 75.6 |
+
+  Live data unchanged after all six runs; determinism 5 of 5 identical; no A7 stop.
+* P-1000 speed: the user played a browser game from about 20:25 to 20:32, during the P run; TP,
+  with the same penalty, ran at 37.5 tok/s. Recorded as an environment effect on G6; outputs are
+  unaffected (same seed, same output).
+* Evidence G2 (VRAM after exit) False for T-1000 and TP-1000: the sampler is killed before
+  nvidia-smi flushes its last lines, so no sample after exit exists; the next pre-flight saw
+  420–470 MiB in use. A measurement artifact, not a leak.
+* Reviewer reading of T-1000 and TP-1000 (without the source texts; to be confirmed in the
+  faithfulness audit): the model echoes the template's instructions. In SOURCE, T 10 of the 13
+  parts counted as a sentence and TP 16 of 16 are echoes ("One full sentence, not the link
+  alone, …"); TP #58 echoes the format descriptions in every part and passed validation; T #61,
+  #66, #67 keep a stray marker line in IMPACT. The per-marker descriptions in the variant's
+  FORMAT block were the reviewer's design. Unsupported numbers: likely invented T #183, #166,
+  #62, #51 and TP #62, #59, #30; rounded T #58, #61 and TP #24; measurement errors T #181 (a
+  range) and TP #67 (counted from the listed names). Stars reported as users or awards in T #55,
+  #66, #67 (not flagged by the measure).
+
+### Rulings (2026-12-11)
+
+* Q19: text that echoes the template's instructions is not a SOURCE sentence (a measurement
+  correction of D4, not a change of D4).
+* Q20: new guard G7: a thread whose HOOK–TAKEAWAY parts echo the template or contain a stray
+  marker line is not usable; at most 2% of threads.
+* Q21: number ranges (e.g. "82.8–84.6%") are read at both ends (a measurement correction).
+* `b12_measure.py` is corrected for Q19–Q21 before `decide`, and session 1 is measured again
+  from its stored runs (no new generation). Sessions 2 and 3 run unchanged.
