@@ -2156,3 +2156,26 @@ SHA-256 ae7bcd85…ec1f). Purpose: TD-034 (brevity) and TD-035 (first-marker fai
   1 `b12_hot_test.ps1` checks not run there (no Windows). 31 of 31 deliberate breakages of the
   new rules caught; the earlier 21 and 15 still caught. `stage9_check.py` 91/91 PASS.
 * Session 1 is to be measured again by the user from its stored runs (no new generation).
+
+### Ruling (2026-12-14)
+
+* Session 1 measured again with measure version 2. Stray marker lines (Q20 a) occur in both arms
+  with the shipped template: C 4 of 46 threads, P 4 of 48, every one a "[TAUGHT] …" line inside
+  IMPACT (C #192, #58, #54, #18; P #175, #54, #198, #164); T 3 of 48 (#61, #66, #67); TP 0. With
+  the echo, G7 was C 8.7%, P 8.3%, T 6.3%, TP 2.0% (#58). The reviewer read all eight C and P
+  cases: none is a false detection. These lines are the unknown-tag lines already recorded in
+  TD-035; the validator passes them, so they reach a GENERATED thread's text.
+* Q22 (b): G7 compares with the control like G1–G3: a candidate arm passes when its share of
+  GENERATED threads with a template echo or a stray marker line is at most max(control's share,
+  2%), pooled over the seeds. It still catches what a template adds; it does not fail an arm for
+  a defect the shipped system already has. Removing the stray lines is a parser or validator
+  matter (TD-035, D-016; Q8 keeps the validator unchanged in Batch 12) and stays open after this
+  batch.
+
+### Delivered (Q22)
+
+* Outside the repository (C:\Users\ASUS\arip-checks), SHA-256; G7 bound max(control, 2%):
+  * `b12_measure.py` f38a396db52e2604ff063f930f783642e628739bb049a65efcf728f80d459a41
+  * `b12_check.py` 6753ed17db9fb1db3df0ed333a75b9b1473ace6230d4c1872768be6997a30b6b
+* Verification before delivery: `b12_check.py` 138/138 PASS; 12 Windows-only checks not run
+  there. 33 of 33 deliberate breakages caught (3 for Q22); the earlier 21 and 15 still caught.
